@@ -1,0 +1,29 @@
+
+    
+        [
+            {
+                    "facultyname":"Urooj Rehman",
+                    "Department":"Academics",
+                    "Batches":4,
+                    "Courses":[
+                        {
+                            "code":1234,
+                            "name":"Xml & Json",
+                            "students":17
+                        },
+                        {
+                            "code":1234,
+                            "name":"Xml & Json",
+                            "students":17
+                        },
+                        {
+                            "code":1234,
+                            "name":"Xml & Json",
+                            "students":17
+                        }
+                    ]
+                }
+                ]
+            
+        
+    

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie API</title>
+
+    <!-- CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <style>
+       h3 , h2
+        {
+            color: whitesmoke;
+            text-align: center;
+            margin-top: 15px;
+            list-style: none;
+        }
+
+        img
+        {
+           margin-left : 45%;
+           width : 10%;
+        }
+
+    </style>
+
+</head>
+<body class="bg-dark">
+
+    <div class="container w-50 mt-5">
+
+        <input type="text" class="form-control mb-2 text-dark fw-bold" id="ID_Input" placeholder="Enter City Name">
+        <button type="button" class="btn btn-warning d-flex m-auto mt-3 fw-bold" onclick="getweather()">SUBMIT</button>
+
+    </div>
+
+    <h2 id="temperature"></h2>
+    <h3 id="description"></h3>
+    <img src="" alt="" id="icon">
+
+<script>
+
+    function getweather()
+    {
+        var apiKey = "3d24fd77ebf2174454861f5e34d401b1"
+        var searchTerm = document.getElementById('ID_Input').value;
+
+        fetch(`https://api.openweathermap.org/data/2.5/weather?q=${searchTerm}&appid=${apiKey}`)
+        .then(response => response.json())
+        .then(data =>
+        {
+                    var temp = Math.round((data.main.temp) - 273);
+                    var description = data.weather[0].description;
+                    var icon = data.weather[0].icon;
+                        // console.log(data);
+                    // Update your web page with the weather information
+                    document.getElementById("temperature").innerHTML = temp + "°C";
+                    document.getElementById("description").innerHTML = description;
+                    document.getElementById("icon").src = `http://openweathermap.org/img/w/${icon}.png`;
+          
+        });
+        
+    }
+
+</script>   
+</body>
+</html>

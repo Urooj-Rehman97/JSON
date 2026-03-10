@@ -1,0 +1,37 @@
+
+        {
+            "employeeName":"Meraj",
+            "Age":28,
+            "Department":"Admin",
+            "Designation":"Manager",
+            "Experience":"4 years"
+        },
+        {
+            "employeeName":"Owais",
+            "Age":27,
+            "Department":"Academics",
+            "Designation":"Coordinator",
+            "Experience":"2 years"
+        },
+        {
+            "employeeName":"Amsa",
+            "Age":20,
+            "Department":"Academics",
+            "Designation":"Faculty",
+            "Experience":"6 months"
+        },
+        {
+            "employeeName":"Ammar",
+            "Age":22,
+            "Department":"Admin",
+            "Designation":"Assistant",
+            "Experience":"1 years"
+        },
+        {
+            "employeeName":"Faran",
+            "Age":29,
+            "Department":"Accounts",
+            "Designation":"Audit Manager",
+            "Experience":"8 years"
+        }
+    

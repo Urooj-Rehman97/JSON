@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Faculty Information</h1>
+    <table border="1" cellspacing="0" cellpadding="10px">
+        <thead>
+            <tr>
+                <th>Faculty Name</th>
+                <th>Department</th>
+                <th>Batches</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Student Count</th>
+            </tr>
+        </thead>
+        <tbody id="output">
+
+        </tbody>
+    </table>
+ 
+    <script>
+        fetch("faculty.json")
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(faculties){
+            let placeholder=document.querySelector("#output");
+            let result="";
+            for(faculty of faculties){
+                result += `
+                  <tr>
+                   <td>${faculty.facultyname}</td> 
+                   <td>${faculty.Department}</td> 
+                   <td>${faculty.Batches}</td> 
+                   <td>${faculty.Courses[0].code}</td> 
+                   <td>${faculty.Courses[0].name}</td> 
+                   <td>${faculty.Courses[0].students}</td> 
+                </tr>
+                `;
+            }
+            placeholder.innerHTML=result;
+
+        })
+    </script>
+</body>
+</html>

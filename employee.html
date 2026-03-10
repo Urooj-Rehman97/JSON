@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            background-color: green;
+            color:white;
+        }
+        table{
+            border:4px double green;
+        }
+        th{
+            background-color: rgb(209, 243, 209);
+            color:rgb(0, 10, 0);
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">Employee's Record</h1>
+    <table border="1" cellspacing="0" cellpadding="10px" align="center">
+        <thead>
+            <tr>
+                <th>Employee's Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Experience</th>
+            </tr>
+        </thead>
+        <tbody id="content">
+
+        </tbody>
+
+    </table>
+    <script>
+        fetch("employee.json")
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(employees){
+            // let store=document.querySelector("#content");
+            let result=""
+            for(employee of employees.employee){
+                result += `
+                    <tr>
+                    <td>${employee.employeeName}</td>
+                    <td>${employee.Age}</td>
+                    <td>${employee.Department}</td>
+                    <td>${employee.Designation}</td>
+                    <td>${employee.Experience}</td>
+                    </tr>
+                `
+            }
+            document.getElementById("content").innerHTML=result;
+        })
+    </script>
+</body>
+</html>
